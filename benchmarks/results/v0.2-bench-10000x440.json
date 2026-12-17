@@ -1,0 +1,45 @@
+{
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "linux x64",
+    "cpuModel": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "logicalCpus": 4,
+    "totalMemoryGiB": 15.7
+  },
+  "gcExposed": true,
+  "peakRssMiB": 235.1,
+  "options": {
+    "seed": 1890,
+    "warmupTicks": 120,
+    "ticks": 1440,
+    "repeats": 3
+  },
+  "results": [
+    {
+      "requestedPopulation": 10000,
+      "population": 10000,
+      "mapWidth": 64,
+      "mapHeight": 440,
+      "buildings": 6393,
+      "initMs": 541.984903,
+      "msPerTickRuns": [
+        0.3430655083333333,
+        0.34763589791666666,
+        0.35496983194444454
+      ],
+      "msPerTickMedian": 0.34763589791666666,
+      "ticksPerSecond": 2876.572891329291,
+      "projectedYearSeconds": 182.717427945,
+      "systemShare": {
+        "commute": 0.41464683085662624,
+        "movement": 0.08329370540086661,
+        "stats": 0.5020594637425071
+      },
+      "memory": {
+        "heapUsedBytes": 9340712,
+        "arrayBuffersBytes": 146820255
+      },
+      "endHash": "3d35c4e2250387e9"
+    }
+  ]
+}

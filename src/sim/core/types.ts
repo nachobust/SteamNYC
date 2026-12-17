@@ -142,8 +142,33 @@ export interface SimState {
   stats: StatsState;
 }
 
-/** Events emitted by systems during a tick. */
-export type SimEvent =
-  | { type: 'citizen.arrived'; citizenId: number; destination: 'work' | 'home'; late: boolean }
-  | { type: 'citizen.departed'; citizenId: number; destination: 'work' | 'home' }
-  | { type: 'clock.dayStarted'; dayIndex: number };
+/**
+ * Payloads of the events systems emit during a tick, keyed by event type.
+ *
+ * This is an interface (not a closed union) so that a future module can add
+ * its own events without editing this file, through declaration merging:
+ *
+ * ```ts
+ * declare module '../core/types' {
+ *   interface SimEventMap {
+ *     'steam.pressureLow': { nodeId: number; pressure: number };
+ *   }
+ * }
+ * ```
+ *
+ * Event types are namespaced `<module>.<event>`. Payloads must be plain,
+ * JSON-serialisable data (a future event log will persist them).
+ */
+export interface SimEventMap {
+  'citizen.arrived': { citizenId: number; destination: 'work' | 'home'; late: boolean };
+  'citizen.departed': { citizenId: number; destination: 'work' | 'home' };
+  'clock.dayStarted': { dayIndex: number };
+}
+
+export type SimEventType = keyof SimEventMap;
+
+/** Discriminated union of every event, derived from {@link SimEventMap}. */
+export type SimEvent = { [K in SimEventType]: { type: K } & SimEventMap[K] }[SimEventType];
+
+/** The event of one specific type, e.g. `EventOf<'citizen.arrived'>`. */
+export type EventOf<K extends SimEventType> = Extract<SimEvent, { type: K }>;

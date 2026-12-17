@@ -84,3 +84,16 @@ describe('state consistency', () => {
     expect(sim.state.stats.atWork).toBeGreaterThan(sim.state.stats.employed * 0.6);
   });
 });
+
+describe('large maps', () => {
+  // Regression test for a v0.1 bug: on tall maps some citizens were given jobs
+  // whose walk + shift exceeded a day, which the schedule cannot represent.
+  it('never assigns a job whose work window exceeds a day', () => {
+    const sim = Simulation.create({ seed: 1890, mapHeight: 880, population: 20_000 });
+    const tooLong = sim.state.citizens.filter((c) => c.workId >= 0 && c.lead + 15 + c.shiftLength >= MINUTES_PER_DAY);
+    expect(tooLong).toEqual([]);
+    expect(validateState(sim.state as SimState, sim.derived)).toEqual([]);
+    sim.step(180);
+    expect(validateState(sim.state as SimState, sim.derived)).toEqual([]);
+  });
+});

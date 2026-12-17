@@ -23,7 +23,7 @@ export function App() {
         <p className="masthead__subtitle">
           Municipal Laboratory of Urban Mechanics <span aria-hidden>❖</span> An Alternative New-York, Anno 1890
         </p>
-        <p className="masthead__edition">Prototype v0.1 · Seed No. {handle.config.seed}</p>
+        <p className="masthead__edition">Prototype v0.2 · Seed No. {handle.config.seed}</p>
         <div className="masthead__rule" aria-hidden />
       </header>
 

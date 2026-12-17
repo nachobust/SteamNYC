@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-headless/
 coverage/
 *.log
 .DS_Store

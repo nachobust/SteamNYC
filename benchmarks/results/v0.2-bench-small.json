@@ -1,0 +1,103 @@
+{
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "linux x64",
+    "cpuModel": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "logicalCpus": 4,
+    "totalMemoryGiB": 15.7
+  },
+  "gcExposed": true,
+  "peakRssMiB": 162.1,
+  "options": {
+    "seed": 1890,
+    "warmupTicks": 120,
+    "ticks": 1440,
+    "repeats": 5
+  },
+  "results": [
+    {
+      "requestedPopulation": 1000,
+      "population": 1000,
+      "mapWidth": 64,
+      "mapHeight": 220,
+      "buildings": 3125,
+      "initMs": 138.38049900000001,
+      "msPerTickRuns": [
+        0.07685890763888889,
+        0.07650378611111112,
+        0.07819071111111107,
+        0.07608166874999998,
+        0.07575222013888884
+      ],
+      "msPerTickMedian": 0.07650378611111112,
+      "ticksPerSecond": 13071.248507199878,
+      "projectedYearSeconds": 40.21038998000001,
+      "systemShare": {
+        "commute": 0.3171118489615928,
+        "movement": 0.02641088964701758,
+        "stats": 0.6564772613913896
+      },
+      "memory": {
+        "heapUsedBytes": 6522648,
+        "arrayBuffersBytes": 29186235
+      },
+      "endHash": "316ea9bd3f407a9e"
+    },
+    {
+      "requestedPopulation": 2500,
+      "population": 2500,
+      "mapWidth": 64,
+      "mapHeight": 220,
+      "buildings": 3125,
+      "initMs": 168.44685100000004,
+      "msPerTickRuns": [
+        0.11508898124999989,
+        0.1209532624999999,
+        0.11993036388888877,
+        0.12109159513888888,
+        0.11959227777777781
+      ],
+      "msPerTickMedian": 0.11993036388888877,
+      "ticksPerSecond": 8338.171982255175,
+      "projectedYearSeconds": 63.035399259999934,
+      "systemShare": {
+        "commute": 0.4890639623208155,
+        "movement": 0.04435521431781298,
+        "stats": 0.4665808233613715
+      },
+      "memory": {
+        "heapUsedBytes": 7209848,
+        "arrayBuffersBytes": 51744587
+      },
+      "endHash": "cda4470a6e7b1a2f"
+    },
+    {
+      "requestedPopulation": 5000,
+      "population": 5000,
+      "mapWidth": 64,
+      "mapHeight": 220,
+      "buildings": 3125,
+      "initMs": 152.4347090000001,
+      "msPerTickRuns": [
+        0.16141377361111103,
+        0.161293554861111,
+        0.1613698465277777,
+        0.16127929513888895,
+        0.15992335
+      ],
+      "msPerTickMedian": 0.161293554861111,
+      "ticksPerSecond": 6199.875753628808,
+      "projectedYearSeconds": 84.77589243499995,
+      "systemShare": {
+        "commute": 0.46548630958744486,
+        "movement": 0.06235665252743985,
+        "stats": 0.4721570378851153
+      },
+      "memory": {
+        "heapUsedBytes": 7750512,
+        "arrayBuffersBytes": 70745995
+      },
+      "endHash": "abceaf6b198bff50"
+    }
+  ]
+}

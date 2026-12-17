@@ -18,3 +18,7 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      # Headless smoke run: one simulated day with invariants checked hourly.
+      - run: npm run headless -- run --days 1 --check-every 60
+      # Determinism: repeated, batched and save/load execution must agree.
+      - run: npm run verify -- --days 2

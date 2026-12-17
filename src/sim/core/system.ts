@@ -28,3 +28,28 @@ export interface System {
   readonly id: string;
   update(ctx: TickContext): void;
 }
+
+/** What an observer sees after each tick. */
+export interface TickInfo {
+  readonly tick: number;
+  readonly time: TimeInfo;
+  /** Every event emitted during the tick, in emission order. */
+  readonly events: readonly SimEvent[];
+}
+
+/**
+ * Called after every completed tick. Observers sit outside the simulation:
+ * they may record or display, but must never mutate state or feed anything
+ * back into it, or determinism is lost.
+ */
+export type TickObserver = (info: TickInfo) => void;
+
+/**
+ * Optional per-system timing hook. The engine stays free of wall-clock reads:
+ * the host (headless harness, UI) supplies `now()`. Timings never influence
+ * the simulation.
+ */
+export interface SystemProfiler {
+  now(): number;
+  record(systemId: string, elapsedMs: number): void;
+}

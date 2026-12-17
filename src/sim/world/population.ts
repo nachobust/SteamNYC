@@ -4,7 +4,7 @@
  * v0.1 models every citizen as a working-age adult seeking work. Households,
  * ages, migration and job turnover are roadmap items.
  */
-import { timeAt } from '../core/clock';
+import { MINUTES_PER_DAY, timeAt } from '../core/clock';
 import type { Rng } from '../core/rng';
 import type { Citizen, SimConfig, World, WorkplaceKind } from '../core/types';
 import { MAX_JITTER, MIN_JITTER, isWorkTime, shiftFor } from '../systems/schedule';
@@ -69,16 +69,25 @@ export function generatePopulation(world: World, config: SimConfig, routing: Rou
     if (shortlist.length === 0) continue; // no vacancies left: unemployed
     const pickIndex = Math.min(shortlist.length - 1, Math.floor(rng.next() ** 2 * shortlist.length));
     const best = (shortlist[pickIndex] as { w: number }).w;
-    vacancies[best] = (vacancies[best] as number) - 1;
     const work = workplaces[best] as (typeof workplaces)[number];
     const shift = shiftFor(work.kind as WorkplaceKind, rng);
+    const routeTiles = routing.routeBetween(c.homeId, work.id).length;
+    const lead = Math.ceil((routeTiles - 1) / c.speed) + rng.int(5, 21);
+    const jitter = rng.int(MIN_JITTER, MAX_JITTER + 1);
+    // The schedule requires departure → end of shift to fit within a day
+    // (see `activeShiftStart`). On large maps a walk can be too long for
+    // that; such a job is declined and the citizen stays unemployed. The
+    // check comes after the random draws so that every other citizen's draws
+    // are unchanged.
+    if (lead + MAX_JITTER + shift.shiftLength >= MINUTES_PER_DAY) continue;
+    vacancies[best] = (vacancies[best] as number) - 1;
     c.workId = work.id;
     c.shiftStart = shift.shiftStart;
     c.shiftLength = shift.shiftLength;
     c.workdays = shift.workdays;
-    c.routeTiles = routing.routeBetween(c.homeId, c.workId).length;
-    c.lead = Math.ceil((c.routeTiles - 1) / c.speed) + rng.int(5, 21);
-    c.jitter = rng.int(MIN_JITTER, MAX_JITTER + 1);
+    c.routeTiles = routeTiles;
+    c.lead = lead;
+    c.jitter = jitter;
     c.activity = isWorkTime(c, t0.minuteOfWeek) ? 'work' : 'home';
   }
 
